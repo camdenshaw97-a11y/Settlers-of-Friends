@@ -386,7 +386,9 @@ button { font-family: inherit; }
   F.pressFx();
 
   var view = 'join';
-  function show(id) {
+  // A new screen always opens at its top (the join page's scroll, or the phone keyboard's, would otherwise carry over).
+  var shownView = null;
+  function show(id) { if (id !== shownView) { shownView = id; window.scrollTo(0, 0); }
     if (id === view) return;
     view = id;
     document.querySelectorAll('.view').forEach(function (n) { n.classList.toggle('on', n.id === id); });

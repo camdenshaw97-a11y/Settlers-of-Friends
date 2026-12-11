@@ -9,7 +9,7 @@
   F.TITLE = 'SETTLERS OF FRIENDS';
   F.SUB = 'BUILD · TRADE · SETTLE';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.1.0';
+  F.VERSION = '1.1.1';
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {
