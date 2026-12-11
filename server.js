@@ -94,6 +94,7 @@ const server = http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(u.pathname); } catch (e) { res.writeHead(400); return res.end(); }
   if (p === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
+  if (p === '/rooms') return listRooms(req, res);
   if (p === '/version') { res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' }); return res.end(BUILD); }
   if (p === '/uptime') {
     res.writeHead(200, { 'content-type': 'text/plain', 'cache-control': 'no-store' });
@@ -139,13 +140,36 @@ function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Every room code starts with this game's own letter, so the Game Night hub can tell from a code
+// alone which game it belongs to (and wake only that one). The other three letters are random.
+const CODE_LETTER = 'S';
 function makeCode() {
-  const letters = 'BCDFGHJKLMNPQRSTVWXZ';
+  const letters = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels: no accidental words
   for (;;) {
-    let c = '';
-    for (let i = 0; i < 4; i++) c += letters[crypto.randomInt(letters.length)];
+    let c = CODE_LETTER;
+    for (let i = 1; i < 4; i++) c += letters[crypto.randomInt(letters.length)];
     if (!rooms.has(c)) return c;
   }
+}
+
+// GET /rooms: the rooms open right now, for the hub's "Join a game" button. Only the codes, how
+// many people are in and whether the game has started. No names, nothing else.
+const HUB = 'https://friendgamenight.onrender.com';
+const LIST_IDLE_MS = 45 * 60 * 1000;
+function listRooms(req, res) {
+  const now = Date.now(), list = [];
+  for (const [code, room] of rooms) {
+    if (now - (room.touched || 0) > LIST_IDLE_MS) continue;
+    let players = 0;
+    if (room.players && typeof room.players.values === 'function') for (const pl of room.players.values()) if (pl && !pl.bot) players++;
+    list.push({ code, players, started: !!room.game, idle: Math.max(0, Math.round((now - (room.touched || now)) / 60000)) });
+  }
+  list.sort((a, b) => a.idle - b.idle);
+  const origin = req.headers.origin === HUB ? HUB : null;
+  const head = { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'Origin' };
+  if (origin) head['access-control-allow-origin'] = origin;
+  res.writeHead(200, head);
+  res.end(JSON.stringify({ game: 'settlers', letter: CODE_LETTER, rooms: list.slice(0, 12) }));
 }
 function clean(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
 function send(ws, msg) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); }
