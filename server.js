@@ -57,6 +57,19 @@ const PHOTO_MAX = 60000;
 const SPEED = Number(process.env.SPEED_UP) || 1;   // tests run the clocks faster
 const ROLLOFF_MS = 5200;                   // the roll for who goes first plays out on screen
 const BOT_MS = 1100;                       // a bot thinks about this long before each move
+// Bot difficulty, set per bot on the TV: 1 Rookie, 2 Easy, 3 Normal (the old bots), 4 Hard, 5 Expert.
+// A seat played for someone who left plays at Normal.
+const BOT_LEVELS = 5, BOT_LEVEL_DEFAULT = 3;
+const botLevel = v => { const n = Math.round(Number(v)); return n >= 1 && n <= BOT_LEVELS ? n : BOT_LEVEL_DEFAULT; };
+// Per level: random noise when picking a spot to settle, a road, and a robber hex (more noise is
+// sloppier play); how often it skips a bank/port trade it could make; whether it plays Plenty and
+// Monopoly; whether it offers trades; how close to winning a partner may be before it stops trading.
+const BOT_STYLE = [null,
+  { settle: 6, road: 4, rob: 5, skipBank: 0.6, smartDev: false, offers: 0, guard: 0, generous: true },
+  { settle: 2.5, road: 1.6, rob: 2, skipBank: 0.25, smartDev: true, offers: 1, guard: 1, generous: true },
+  { settle: 0.9, road: 0.6, rob: 0.5, skipBank: 0, smartDev: true, offers: 2, guard: 2, generous: false },
+  { settle: 0.4, road: 0.3, rob: 0.25, skipBank: 0, smartDev: true, offers: 2, guard: 2, generous: false },
+  { settle: 0.15, road: 0.1, rob: 0.1, skipBank: 0, smartDev: true, offers: 3, guard: 3, generous: false }];
 const BOT_ANSWER_MS = 1400;                // ...and this long before answering a trade
 const BOT_OFFER_MS = 9000;                 // a bot leaves its own offer on the table this long
 const AWAY_MS = Number(process.env.AWAY_MS) || 25000;   // a phone gone this long is played for
@@ -260,7 +273,7 @@ function newPlayer(room, name, m) {
 function packRoom(room, lean, kind) {
   const data = {
     v: BACKUP_V, at: Date.now(), kind: kind || 'backup', code: room.code, adminToken: room.adminToken,
-    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, color: p.color, face: p.face, photo: lean ? null : p.photo || null, bot: !!p.bot })),
+    players: [...room.players.values()].map(p => ({ id: p.id, token: p.token, name: p.name, color: p.color, face: p.face, photo: lean ? null : p.photo || null, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined })),
     order: room.order, settings: room.settings, chats: lean ? {} : room.chats, game: room.game, fxSeq: room.fxSeq
   };
   const iv = crypto.randomBytes(12);
@@ -309,7 +322,7 @@ function hydrateRoom(d, code, opts) {
   const hold = Date.now() + SEAT_HOLD_MS;
   for (const p of d.players) {
     const base = { id: p.id, name: p.name, color: p.color, face: p.face, ws: null };
-    if (p.bot) room.players.set(p.id, Object.assign(base, { token: p.token, bot: true, connected: true, hold: 0, goneAt: 0 }));
+    if (p.bot) room.players.set(p.id, Object.assign(base, { token: p.token, bot: true, level: botLevel(p.level), connected: true, hold: 0, goneAt: 0 }));
     else room.players.set(p.id, Object.assign(base, { token: opts.freshTokens ? rid() : p.token, connected: false, hold: opts.freshTokens ? 0 : hold, goneAt: Date.now(), waitingFor: true }));
     setPhoto(room.players.get(p.id), cleanPhoto(p.photo));
   }
@@ -964,7 +977,7 @@ function addBot(room) {
   if (room.game || seats(room).length >= MAX_PLAYERS) return;
   const used = new Set([...room.players.values()].map(p => p.name));
   const name = BOT_NAMES.find(n => !used.has(n)) || ('BOT ' + crypto.randomInt(100, 999));
-  const p = { id: rid(6), token: rid(), name, color: freeColor(room), face: freeFace(room, BOT_FACES), bot: true, connected: true, ws: null, hold: 0, goneAt: 0 };
+  const p = { id: rid(6), token: rid(), name, color: freeColor(room), face: freeFace(room, BOT_FACES), bot: true, level: BOT_LEVEL_DEFAULT, connected: true, ws: null, hold: 0, goneAt: 0 };
   room.players.set(p.id, p);
   room.order.push(p.id);
   fx(room, 'joined', { name: p.name, pid: p.id, bot: true });
@@ -979,6 +992,9 @@ function driver(room, id) {
   if (!p.connected && Date.now() - (p.goneAt || 0) > AWAY_MS / SPEED) return 'away';
   return null;
 }
+// The style of whoever the game is playing for: a bot's own level, or Normal for a seat whose player left.
+let botRoom = null;                          // set by botTick, so the helpers below can see the room
+function styleOf(pid) { const p = botRoom && botRoom.players.get(pid); return BOT_STYLE[p && p.bot ? botLevel(p.level) : BOT_LEVEL_DEFAULT]; }
 const openSpot = (g, v) => !g.b[v] && R.geo(g.kind).verts[v].n.every(n => !g.b[n]);
 function vertexScore(g, pid, v) {
   const G = R.geo(g.kind), y = R.yieldAt(g, v);
@@ -991,7 +1007,7 @@ function vertexScore(g, pid, v) {
 }
 function botSettleSpot(g, pid, setup) {
   let best = null, bs = -1;
-  for (const v of R.legalSettles(g, pid, setup)) { const s = vertexScore(g, pid, v) + rand() * 0.9; if (s > bs) { bs = s; best = v; } }
+  for (const v of R.legalSettles(g, pid, setup)) { const s = vertexScore(g, pid, v) + rand() * styleOf(pid).settle; if (s > bs) { bs = s; best = v; } }
   return best;
 }
 function botRoadSpot(g, pid, fromVertex) {
@@ -999,7 +1015,7 @@ function botRoadSpot(g, pid, fromVertex) {
   let best = null, bs = -1;
   for (const e of R.legalRoads(g, pid, fromVertex)) {
     const E = G.edges[e];
-    let s = rand() * 0.6;
+    let s = rand() * styleOf(pid).road;
     for (const far of [E.a, E.b]) {
       if (far === fromVertex || (g.b[far] && g.b[far].p === pid)) continue;
       if (openSpot(g, far)) s = Math.max(s, vertexScore(g, pid, far) + 1);
@@ -1026,13 +1042,14 @@ const missCount = (hand, cost) => R.total(R.missing(hand, cost));
 function botLikes(g, pid, get, give, partner) {
   const me = P(g, pid);
   if (!R.has(me.res, give)) return false;
-  if (partner && R.points(g, partner) >= g.target - 2) return false;
+  const st = styleOf(pid);
+  if (partner && st.guard && R.points(g, partner) >= g.target - st.guard) return false;
   const plans = botPlans(g, pid), goal = R.COST[plans[0] || 'dev'];
   const after = R.add(R.add(Object.assign({}, me.res), give, -1), get);
   const before = missCount(me.res, goal), then = missCount(after, goal);
   if (then < before) return R.total(give) <= R.total(get) + 1;
   if (then > before) return false;
-  return R.total(get) > R.total(give) || (R.total(get) === R.total(give) && nerve(pid, 'easy') > 0.75 && R.total(me.res) < 7);
+  return R.total(get) > R.total(give) || (R.total(get) === R.total(give) && (st.generous || nerve(pid, 'easy') > 0.75) && R.total(me.res) < 7);
 }
 function botDiscard(room, id) {
   const g = room.game, me = P(g, id), n = g.discard[id], cards = R.empty();
@@ -1051,7 +1068,7 @@ function botRobber(room, id) {
   let best = null, bs = -99;
   for (const h of R.robberHexes(g, id, g.friendly)) {
     const hex = g.board.hexes[h];
-    let s = rand() * 0.5;
+    let s = rand() * styleOf(id).rob;
     for (const v of G.hexes[h].v) {
       const bl = g.b[v];
       if (!bl) continue;
@@ -1074,7 +1091,7 @@ function botSetup(room, id) {
 }
 // One move of a bot's turn. Returns true if it did something (the next move comes a beat later).
 function botMain(room, id, special) {
-  const g = room.game, me = P(g, id), p = { id, ws: null }, now = Date.now();
+  const g = room.game, me = P(g, id), p = { id, ws: null }, now = Date.now(), st = styleOf(id);
   const bt = me.bt || (me.bt = {});
   if (!special) {
     // An offer of its own on the table: take a yes, weigh the counters, or give up after a while.
@@ -1091,17 +1108,17 @@ function botMain(room, id, special) {
     const can = k => !g.turn.devPlayed && me.dev.some(c => c.k === k && c.n < g.turnCount);
     if (can('road') && R.left(g, id).road > 0 && R.legalRoads(g, id).length) { playDev(room, p, { k: 'road' }); return true; }
     const plans0 = botPlans(g, id), goal0 = R.COST[plans0[0] || 'dev'], miss0 = R.missing(me.res, goal0);
-    if (can('plenty') && R.total(miss0) >= 1 && R.total(miss0) <= 2) {
+    if (st.smartDev && can('plenty') && R.total(miss0) >= 1 && R.total(miss0) <= 2) {
       const need = [];
       for (const r of R.RES) for (let i = 0; i < miss0[r]; i++) need.push(r);
       while (need.length < 2) need.push(pick(R.RES));
       if (g.bank[need[0]] > 0 && g.bank[need[1]] > (need[0] === need[1] ? 1 : 0)) { playDev(room, p, { k: 'plenty', a: need[0], b: need[1] }); return true; }
     }
-    if (can('mono') && R.total(miss0) >= 1) {
+    if (st.smartDev && can('mono') && R.total(miss0) >= 1) {
       const res = R.RES.filter(r => miss0[r]).sort((a, b) => miss0[b] - miss0[a])[0];
       if (g.order.some(x => x !== id && P(g, x).res[res] > 0)) { playDev(room, p, { k: 'mono', a: res }); return true; }
     }
-    if (can('knight') && (R.playersOn(g, g.board.robber).includes(id) || me.knights >= 2 || chance(0.3))) { playDev(room, p, { k: 'knight' }); return true; }
+    if (can('knight') && (R.playersOn(g, g.board.robber).includes(id) || (st.smartDev && (me.knights >= 2 || chance(0.3))))) { playDev(room, p, { k: 'knight' }); return true; }
   }
   const plans = botPlans(g, id), goal = R.COST[plans[0] || 'dev'];
   for (const what of plans) {
@@ -1121,14 +1138,14 @@ function botMain(room, id, special) {
   const miss = R.missing(me.res, goal), spare = r => me.res[r] - (goal[r] || 0);
   const wants = R.RES.filter(r => miss[r] > 0);
   if (!wants.length) return false;
-  // The bank or a port, if there is a pile of something spare.
-  for (const r of R.RES.slice().sort((a, b) => spare(b) - spare(a))) {
+  // The bank or a port, if there is a pile of something spare. Easier bots often don't think of it.
+  if (!(st.skipBank && nerve(id, 'bank' + g.turnCount) < st.skipBank)) for (const r of R.RES.slice().sort((a, b) => spare(b) - spare(a))) {
     const rate = R.rate(g, id, r);
     const get = wants.find(w => g.bank[w] > 0);
     if (get && spare(r) >= rate) { bankTrade(room, p, { give: r, get, n: 1 }); return true; }
   }
   // The table: one spare card for one it needs. A couple of tries a turn, no more.
-  if ((bt.offers || 0) < 2 && R.total(miss) <= 2 && tradeOpen(g)) {
+  if ((bt.offers || 0) < st.offers && R.total(miss) <= 2 && tradeOpen(g)) {
     const spares = R.RES.filter(r => spare(r) > 0).sort((a, b) => spare(b) - spare(a));
     if (spares.length) {
       const give = R.empty(), want = R.empty();
@@ -1149,7 +1166,7 @@ function botAnswer(room, id, tr) {
   if (!tr.ask && botLikes(g, id, tr.give, tr.want, tr.from)) return answer(room, p, { id: tr.id, s: 'yes' });
   // Not as offered. If it has a spare of what they want and needs something itself, name a price.
   const has = R.RES.find(r => tr.want[r] && spare(r) > 0), need = R.RES.filter(r => miss[r] > 0 && !tr.want[r]).sort((a, b) => miss[b] - miss[a])[0];
-  if (has && need && R.points(g, tr.from) < g.target - 2 && (tr.ask || nerve(id + tr.id, 'haggle') > 0.45)) {
+  if (has && need && R.points(g, tr.from) < g.target - styleOf(id).guard && (tr.ask || nerve(id + tr.id, 'haggle') > 0.45)) {
     const give = R.empty(), want = R.empty();
     give[has] = 1; want[need] = 1;
     return answer(room, p, { id: tr.id, s: 'counter', give, want });
@@ -1175,6 +1192,7 @@ function scheduleBots(room) {
   }, (BOT_MS + crypto.randomInt(500)) / SPEED);
 }
 function botTick(room) {
+  botRoom = room;
   const g = room.game;
   if (!g) return false;
   const now = Date.now();
@@ -1221,6 +1239,7 @@ function botTick(room) {
 }
 // The turn clock ran out: do the least the game needs from whoever it is waiting on, and move along.
 function forceStep(room) {
+  botRoom = room;
   const g = room.game, turn = g.turnCount;
   for (let guard = 0; guard < 12; guard++) {
     if (g.phase === 'gameOver' || g.turnCount !== turn) return;
@@ -1250,6 +1269,7 @@ function adminAction(room, m, ws) {
     case 'settings': if (!g) room.settings = cleanSettings(Object.assign({}, room.settings, m.settings || {})); return;
     case 'kick': { const x = room.players.get(m.id); if (x && x.id !== ws.pid) dropPlayer(room, x, true); return; }
     case 'addBot': addBot(room); return;
+    case 'botLevel': { const x = room.players.get(m.id); if (x && x.bot) x.level = botLevel(m.level); return; }
     case 'removeBot': {
       if (g) return;
       const bots = seats(room).map(id => room.players.get(id)).filter(x => x.bot);
@@ -1277,7 +1297,7 @@ function tidyLobby(room) {
 
 function publicState(room) {
   const g = room.game;
-  const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected, color: p.color, face: p.face, photo: p.photoV ? '/photo/' + room.code + '/' + p.id + '?v=' + p.photoV : null, bot: !!p.bot } : null; };
+  const pl = id => { const p = room.players.get(id); return p ? { id: p.id, name: p.name, on: p.connected, color: p.color, face: p.face, photo: p.photoV ? '/photo/' + room.code + '/' + p.id + '?v=' + p.photoV : null, bot: !!p.bot, level: p.bot ? botLevel(p.level) : undefined } : null; };
   const s = {
     code: room.code, phase: g ? g.phase : 'lobby',
     players: (g ? g.order.filter(id => room.players.has(id)) : seats(room)).map(pl).filter(Boolean),

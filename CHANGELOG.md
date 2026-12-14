@@ -1,5 +1,16 @@
 # Changes
 
+## 1.2.0 — December 14, 2026
+
+**Bot difficulty, bot by bot**
+- Every bot in the lobby's player list now has its own difficulty slider: Rookie, Easy, Normal, Hard or Expert. The slider is on the TV and on the captain's phone; everyone else sees each bot's level. New bots start at Normal, which plays exactly like bots did before. Slide it and let go; it takes effect straight away.
+- Rookie: settles and builds roads almost at random, places the robber carelessly, often forgets to trade with the bank or a port, never plays Year of Plenty or Monopoly (and only plays a Knight to move the robber off itself), never puts up offers of its own, and will happily trade with someone about to win. Easy is a milder version.
+- Hard and Expert: pick the best spots and robber hexes with very little randomness. Expert makes an extra trade offer each turn and stops trading with anyone within 3 points of winning (instead of 2).
+- A seat that a bot fills in for after a player leaves still plays at Normal.
+- The player list on the TV is a touch smaller so a long bot name fits next to its slider.
+- The setting is kept if the server restarts mid-game.
+
+
 ## 1.1.1 — December 11, 2026
 
 **Phones**

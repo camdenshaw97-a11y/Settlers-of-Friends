@@ -542,6 +542,9 @@ async function botGames() {
     const tv = await tvRoom(settings), code = tv.state.code, room = rooms.get(code);
     for (let i = 0; i < n; i++) tv.send({ t: 'h', a: 'addBot' });
     await tv.until(s => s.players.length === n);
+    // A mix of difficulties, Rookie to Expert, at every table.
+    tv.state.players.forEach((p, i) => tv.send({ t: 'h', a: 'botLevel', id: p.id, level: 1 + (i + n) % 5 }));
+    check(label + ': each bot keeps its own difficulty', !!(await tv.until(s => s.players.every((p, i) => p.level === 1 + (i + n) % 5))));
     tv.send({ t: 'h', a: 'start' });
     await tv.until(s => s.phase === 'rolloff'); tv.send({ t: 'h', a: 'skipIntro' });
     let bad = null, special = false, t0 = Date.now(), maxHand = 0;

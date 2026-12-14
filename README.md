@@ -15,7 +15,7 @@ Legendary Friends and Friend Bingo: one small Node server, one page for phones, 
    They get a 4-letter room code (and a QR code and a share link) and become the captain.
 2. Everyone else opens the site, enters the code and their name, and picks a color and a face
    (an emoji, or a photo from their camera roll).
-3. The captain picks the settings and taps **Start the game**. Bots can fill empty seats.
+3. The captain picks the settings and taps **Start the game**. Bots can fill empty seats, each with its own difficulty slider (Rookie to Expert).
 4. Optional: open `/tv` on a computer plugged into a TV and choose **Show a game from a phone**.
    You can also start the room from the TV page instead, like the other games.
 

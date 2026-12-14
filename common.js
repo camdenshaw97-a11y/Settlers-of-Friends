@@ -9,7 +9,7 @@
   F.TITLE = 'SETTLERS OF FRIENDS';
   F.SUB = 'BUILD · TRADE · SETTLE';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.1.1';
+  F.VERSION = '1.2.0';
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {
@@ -148,6 +148,16 @@
     if (a.hasAttribute('data-live') || a.hasAttribute('data-static')) return;
     morphKids(a, b);
   }
+  /* ---- each bot's difficulty: a slider on its row in the lobby, sent when let go ---- */
+  F.BOT_LEVELS = ['ROOKIE', 'EASY', 'NORMAL', 'HARD', 'EXPERT'];
+  F.botSlider = function (p, edit) {
+    var v = p.level || 3;
+    return '<span class="lvl" data-key="lv" title="How good this bot is"><b>' + F.BOT_LEVELS[v - 1] + '</b>' + (edit ? '<input type="range" min="1" max="5" step="1" value="' + v + '" data-bot="' + p.id + '" aria-label="' + F.esc(p.name) + ' difficulty">' : '') + '</span>';
+  };
+  F.wireBotSliders = function (root, send) {
+    root.addEventListener('input', function (e) { var i = e.target.closest && e.target.closest('input[data-bot]'); if (i) i.previousElementSibling.textContent = F.BOT_LEVELS[i.value - 1]; });
+    root.addEventListener('change', function (e) { var i = e.target.closest && e.target.closest('input[data-bot]'); if (i) { send({ t: 'h', a: 'botLevel', id: i.getAttribute('data-bot'), level: Number(i.value) }); i.blur(); } });
+  };
   F.morph = function (root, html) { var t = document.createElement('template'); t.innerHTML = html; morphKids(root, t.content); };
 
   F.pressFx = function () {

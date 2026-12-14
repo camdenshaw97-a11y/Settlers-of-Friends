@@ -55,12 +55,15 @@ button { font-family: inherit; }
 #lobby h4 { display: flex; justify-content: space-between; align-items: center; font: 800 20px/1 var(--text); letter-spacing: .3em; color: var(--gold); margin: 0 0 22px; }
 #lobby h4 small { font: 600 18px/1 var(--text); letter-spacing: 0; color: var(--muted); }
 #podList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-#podList li { display: flex; align-items: center; gap: 18px; padding: 12px 22px 12px 12px; border-radius: 999px; background: var(--pit); font: 400 38px/1 var(--display); letter-spacing: .03em; animation: slideIn .3s ease-out both; }
+#podList li { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border-radius: 999px; background: var(--pit); font: 400 34px/1 var(--display); letter-spacing: .03em; animation: slideIn .3s ease-out both; }
 #podList li .med { font-size: 28px; }
 #podList li b { flex: 1; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #podList li.off { opacity: .5; }
 #podList li.empty { background: transparent; box-shadow: inset 0 0 0 2px var(--edge); color: var(--muted2); font: 400 22px/1 var(--text); height: 68px; box-sizing: border-box; padding-left: 30px; border-style: dashed; }
 #podList .tag { font-size: 14px; }
+#podList .lvl { flex: none; display: flex; align-items: center; gap: 6px; }
+#podList .lvl b { flex: none; overflow: visible; width: 62px; font: 800 11px/1 var(--text); letter-spacing: .1em; color: var(--gold); text-align: right; }
+#podList .lvl input { width: 78px; accent-color: var(--gold); cursor: pointer; }
 @keyframes slideIn { from { transform: translateX(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
 #lobby .pods .foot { position: absolute; left: 30px; right: 30px; bottom: 28px; display: flex; gap: 12px; align-items: center; }
 #lobby .pods .foot .chip { font-size: 18px; padding: 14px 20px; }
@@ -463,7 +466,7 @@ button { font-family: inherit; }
     if ($('#qr').getAttribute('src') !== qr) { $('#qr').src = qr; $('#qrBigImg').src = qr; }
     $('#joinUrl').textContent = location.host; $('#qrUrl').textContent = location.host; codeSpans($('#qrCode'), s.code);
     $('#podHead').textContent = s.players.length + ' of ' + s.maxPlayers + (s.players.length > 4 ? ' · the big island' : '');
-    var rows = s.players.map(function (p) { return '<li data-key="p' + p.id + '" class="' + (p.on ? '' : 'off') + '">' + med(p.id) + '<b>' + esc(p.name) + '</b>' + (p.bot ? '<span class="tag">BOT</span>' : '') + (p.id === s.captain ? '<span class="tag gold">CAPTAIN</span>' : '') + '</li>'; });
+    var rows = s.players.map(function (p) { return '<li data-key="p' + p.id + '" class="' + (p.on ? '' : 'off') + '">' + med(p.id) + '<b>' + esc(p.name) + '</b>' + (p.bot ? '<span class="tag">BOT</span>' + F.botSlider(p, admin) : '') + (p.id === s.captain ? '<span class="tag gold">CAPTAIN</span>' : '') + '</li>'; });
     for (var i = s.players.length; i < Math.max(4, Math.min(s.maxPlayers, s.players.length + 1)); i++) rows.push('<li class="empty" data-key="e' + i + '">Waiting for a player…</li>');
     F.morph($('#podList'), rows.join(''));
     F.morph($('#podFoot'), admin ? '<button class="chip" data-a="addBot"' + (s.players.length >= s.maxPlayers ? ' disabled' : '') + '>+ ADD A BOT</button>' + (s.players.some(function (p) { return p.bot; }) ? '<button class="chip dim" data-a="removeBot">− REMOVE</button>' : '') + '<button class="btn" data-a="start"' + (s.players.length < s.minPlayers ? ' disabled' : '') + '>' + (s.players.length < s.minPlayers ? 'Need ' + s.minPlayers + ' players' : 'Start the game') + '</button>' : '<span style="font:400 20px/1.4 var(--text);color:var(--muted)">' + (s.captain ? esc(nameOf(s.captain)) + ' starts the game from their phone.' : 'The first player in is the captain.') + '</span>');
@@ -484,6 +487,7 @@ button { font-family: inherit; }
     else if (b.hasAttribute('data-dice')) st.dice = st.dice === 'balanced' ? 'random' : 'balanced';
     sfx.tap(); saveSettings(st);
   });
+  F.wireBotSliders($('#podList'), function (m) { if (conn && admin) conn.send(m); });
   $('#podFoot').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b || b.disabled || !conn) return;
     sfx.unlock(); conn.send({ t: 'h', a: b.getAttribute('data-a') });

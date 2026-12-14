@@ -78,6 +78,9 @@ button { font-family: inherit; }
 .plist .pl .med { font-size: 14px; }
 .plist .pl b { flex: 1; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plist .pl.off { opacity: .5; }
+.plist .lvl { flex: none; display: flex; align-items: center; gap: 6px; }
+.plist .lvl b { flex: none; overflow: visible; font: 800 9px/1 var(--text); letter-spacing: .14em; color: var(--gold); }
+.plist .lvl input { width: 58px; accent-color: var(--gold); margin: 0; }
 .plist .x { border: 0; background: transparent; color: var(--muted); font-size: 18px; padding: 4px 8px; cursor: pointer; }
 .opt { margin-bottom: 14px; }
 .opt:last-child { margin-bottom: 0; }
@@ -604,7 +607,7 @@ button { font-family: inherit; }
       '<div class="photoRow' + (me.photo ? ' on' : '') + '">' + F.med(me) + '<span class="tx">' + (me.photo ? 'Your photo is your face.' : 'Or use a photo from your camera roll.') + '</span><button class="btn sm" data-a="photoPick">' + (me.photo ? 'Change' : 'Use a photo') + '</button>' + (me.photo ? '<button class="chip" data-a="photoClear">✕</button>' : '') + '</div></div>';
     // table
     var bots = S.players.some(function (p) { return p.bot; });
-    h += '<div class="card panel" data-key="who"><h3><span>AT THE TABLE</span><small>' + (S.players.length > 4 ? 'The big island' : '3 or 4 is the classic game') + '</small></h3><div class="plist">' + S.players.map(function (p) { return '<div class="pl' + (p.on ? '' : ' off') + '" data-key="p' + p.id + '">' + med(p.id) + '<b>' + esc(p.name) + '</b>' + (p.bot ? '<span class="tag">BOT</span>' : '') + (p.id === S.captain ? '<span class="tag gold">CAPTAIN</span>' : '') + (cap && p.id !== me.id ? '<button class="x" data-a="kick" data-v="' + p.id + '" aria-label="Remove">✕</button>' : '') + '</div>'; }).join('') + '</div>' +
+    h += '<div class="card panel" data-key="who"><h3><span>AT THE TABLE</span><small>' + (S.players.length > 4 ? 'The big island' : '3 or 4 is the classic game') + '</small></h3><div class="plist">' + S.players.map(function (p) { return '<div class="pl' + (p.on ? '' : ' off') + '" data-key="p' + p.id + '">' + med(p.id) + '<b>' + esc(p.name) + '</b>' + (p.bot ? '<span class="tag">BOT</span>' + F.botSlider(p, cap) : '') + (p.id === S.captain ? '<span class="tag gold">CAPTAIN</span>' : '') + (cap && p.id !== me.id ? '<button class="x" data-a="kick" data-v="' + p.id + '" aria-label="Remove">✕</button>' : '') + '</div>'; }).join('') + '</div>' +
       (cap ? '<div style="display:flex;gap:8px;margin-top:12px"><button class="chip" data-a="h" data-v="addBot"' + (S.players.length >= S.maxPlayers ? ' disabled' : '') + '>+ Add a bot</button></div>' : '') + '</div>';
     // settings
     if (cap) {
@@ -1180,6 +1183,7 @@ button { font-family: inherit; }
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Link copied. Paste it to your friends.'); }, function () { toast(url); });
     else toast(url, 6000);
   }
+  F.wireBotSliders(document, send);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]');
     if (!b || b.disabled) return;
