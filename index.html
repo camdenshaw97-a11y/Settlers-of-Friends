@@ -98,6 +98,7 @@ button { font-family: inherit; }
 #hud .who b { display: block; font: 400 15px/1 var(--display); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #hud .who small { display: block; font: 800 11px/1 var(--text); letter-spacing: .08em; color: var(--gold); margin-top: 4px; white-space: nowrap; }
 #hud .turn { font: 800 11px/1 var(--text); letter-spacing: .1em; padding: 8px 10px; border-radius: 999px; background: var(--pit); color: var(--ink3); box-shadow: inset 0 0 0 1.5px var(--edge); white-space: nowrap; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 440px) { #hud .who { min-width: 3.6em; } #hud .turn { max-width: 27vw; } }   /* room for the Game Night button */
 #hud .turn.me { background: var(--gold-bg); color: var(--gold-ink); box-shadow: none; animation: pulse 1.4s infinite; }
 #hud .dice { display: flex; gap: 4px; font-size: 13px; min-width: 62px; justify-content: center; }
 #hud .dice .sum { font: 400 22px/28px var(--display); color: var(--ink); min-width: 24px; text-align: center; }
