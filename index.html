@@ -322,9 +322,10 @@ button { font-family: inherit; }
     <div class="logo"><div class="mk" data-logo></div><b data-title><span></span><small data-sub></small></b></div>
     <form id="joinForm" class="j-card paper" autocomplete="off">
       <label for="name"><span>YOUR NAME</span><span id="nameLeft" class="left">12</span></label>
-      <input id="name" maxlength="12" placeholder="Your name" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <input id="name" data-gnp-name maxlength="12" placeholder="Your name" autocapitalize="characters" autocorrect="off" spellcheck="false">
       <label for="code"><span>ROOM CODE</span></label>
       <input id="code" maxlength="4" placeholder="••••" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <div class="gnp-slot"></div>
       <button class="btn j-play" id="playBtn">JOIN THE GAME</button>
       <div class="j-or">OR</div>
       <button class="btn paper j-host" id="hostBtn" type="button">START A NEW GAME</button>
@@ -446,7 +447,7 @@ button { font-family: inherit; }
     return ok;
   }
   codeIn.addEventListener('input', joinReady); nameIn.addEventListener('input', joinReady); joinReady();
-  function looks() { return { face: F.store.get('sof.face', null), color: F.store.get('sof.color', null), photo: F.store.get('sof.photo', null) }; }
+  function looks() { return { face: F.store.get('sof.face', null), color: F.store.get('sof.color', null), photo: F.store.get('sof.photo', null), gnp: window.GNP ? GNP.token() : '' }; }
   $('#joinForm').addEventListener('submit', function (e) {
     e.preventDefault();
     sfx.unlock();
