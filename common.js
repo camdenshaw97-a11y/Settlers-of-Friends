@@ -9,7 +9,7 @@
   F.TITLE = 'SETTLERS OF FRIENDS';
   F.SUB = 'BUILD · TRADE · SETTLE';
   // Shown small on the start screens. Goes up with every change; CHANGELOG.md says what each one was.
-  F.VERSION = '1.4.0';
+  F.VERSION = '1.5.0';
 
   F.$ = function (sel, root) { return (root || document).querySelector(sel); };
   F.esc = function (s) {
@@ -453,6 +453,62 @@
     return h + '</span>';
   };
 
+  /* ---- the settings: what each one is called and what it does, for the phone and the TV ---- */
+  F.OPT = {
+    target: { label: 'Points to win', names: { 8: 'Quick: 8 points', 10: 'Standard: 10 points', 12: 'Long: 12 points' }, note: 'Quick takes about 40 minutes, standard about an hour. 12 is for a long night.' },
+    board: { label: 'The island', names: { starter: 'Starter', balanced: 'Balanced', random: 'Random' }, note: 'Starter is the same fair island every game, good for learning. Balanced deals a new one each game and keeps it fair. Random deals a new one and anything goes.' },
+    trading: { label: 'Trading', names: { official: 'Official', open: 'Open table' }, note: 'Official: every trade includes the player whose turn it is. Open table: any two players can trade at any time.' },
+    turn: { label: 'Turn clock', names: { 0: 'Off', 60: '1 minute', 90: '90 seconds', 120: '2 minutes', 180: '3 minutes' }, note: 'When it runs out, the game makes the smallest move it can and carries on.' }
+  };
+  F.HOUSE = [
+    { k: 'friendly', name: 'Friendly robber', about: 'He leaves players with 2 points or fewer alone.' },
+    { k: 'dice', name: 'Balanced dice', about: 'Each number comes up as often as it should.' },
+    { k: 'special', name: 'Extra build phase', about: 'With 5 or 6 players, everyone may build between turns. That’s the official rule.' }
+  ];
+  F.houseOn = function (st, k) { return k === 'dice' ? st.dice === 'balanced' : !!st[k]; };
+  F.houseFlip = function (st, k) { var n = Object.assign({}, st); if (k === 'dice') n.dice = st.dice === 'balanced' ? 'random' : 'balanced'; else n[k] = !st[k]; return n; };
+  F.houseText = function (st) { return F.HOUSE.filter(function (x) { return F.houseOn(st, x.k); }).map(function (x) { return x.name; }).join(', ') || 'None'; };
+
+  /* ---- the recap: everyone's points, turn by turn ---- */
+  F.hasRecap = function (g) { return !!(g && g.trail && g.trail.length > 2); };
+  function nameIn(s, id) { var p = s.players.filter(function (x) { return x.id === id; })[0]; return p ? p.name : '?'; }
+  F.recapText = function (s) {
+    var g = s.game, t = g.trail, w = g.order.indexOf(g.winner), last = t[t.length - 1], ahead = {}, since = last.n, k;
+    // Who was out in front alone, turn by turn, and when the winner last had someone level or ahead.
+    t.forEach(function (x) { var top = Math.max.apply(null, x.s), who = x.s.map(function (v, i) { return v === top ? i : -1; }).filter(function (i) { return i >= 0; }); if (who.length === 1) ahead[who[0]] = (ahead[who[0]] || 0) + 1; });
+    for (k = t.length - 1; k >= 0; k--) { if (t[k].s.some(function (v, i) { return i !== w && v >= t[k].s[w]; })) break; since = t[k].n; }
+    var out = [], rest = last.s.filter(function (v, i) { return i !== w; }), gap = last.s[w] - Math.max.apply(null, rest);
+    if (gap <= 0) out.push(nameIn(s, g.winner) + ' was level at the top when the game was called');
+    else out.push(nameIn(s, g.winner) + (since <= 0 ? ' led from the first turn' : since >= last.n ? ' only got in front on the very last turn' : ' took the lead for good on turn ' + since));
+    var most = Object.keys(ahead).sort(function (a, b) { return ahead[b] - ahead[a]; })[0];
+    if (most != null && Number(most) !== w && ahead[most] >= 3) out.push(nameIn(s, g.order[most]) + ' was out in front for ' + ahead[most] + ' turns');
+    if (gap > 0) out.push('It finished ' + F.plural(gap, 'point') + ' apart');
+    return out.join('. ') + '.';
+  };
+  // A step line for each player. w and h are the drawing's size, k scales the lettering.
+  F.recapChart = function (s, w, h, k) {
+    var g = s.game, t = g.trail, n1 = t[t.length - 1].n || 1, top = g.target;
+    t.forEach(function (x) { x.s.forEach(function (v) { top = Math.max(top, v); }); });
+    var L = 28 * k, Rt = 100 * k, T = 12 * k, Bm = 26 * k, X = function (n) { return L + (w - L - Rt) * n / n1; }, Y = function (v) { return h - Bm - (h - T - Bm) * v / top; };
+    var o = '<svg class="trail" viewBox="0 0 ' + w + ' ' + h + '" data-l="' + L + '" data-r="' + (w - Rt) + '" role="img" aria-label="Everyone’s points, turn by turn" font-family="Rubik, sans-serif" font-weight="600" font-size="' + 12.5 * k + '">';
+    [0, Math.round(g.target / 2), g.target].forEach(function (v) { var goal = v === g.target; o += '<path d="M' + L + ' ' + Y(v) + ' H' + (w - Rt) + '" stroke="' + (goal ? '#ffc62e' : '#ffffff') + '" stroke-opacity="' + (goal ? .85 : .16) + '" stroke-width="' + k + '"/><text x="' + (L - 7 * k) + '" y="' + (Y(v) + 4 * k) + '" text-anchor="end" fill="' + (goal ? '#ffc62e' : '#bcd6ee') + '">' + v + '</text>'; });
+    o += '<text x="' + L + '" y="' + (h - 6 * k) + '" fill="#bcd6ee">First turn</text><text x="' + (w - Rt) + '" y="' + (h - 6 * k) + '" text-anchor="end" fill="#bcd6ee">Turn ' + n1 + '</text>';
+    var ids = g.order.map(function (id, i) { return { id: id, i: i }; }).sort(function (a, b) { return (a.id === g.winner) - (b.id === g.winner); });      // the winner on top
+    var ends = ids.map(function (z) {
+      var c = F.colorOf(s.players.filter(function (p) { return p.id === z.id; })[0]).c1, won = z.id === g.winner, nudge = (z.i - (ids.length - 1) / 2) * 1.6 * k, d = '';      // so equal lines sit side by side
+      t.forEach(function (x, j) { var y = (Y(x.s[z.i]) + nudge).toFixed(1); d += j ? 'H' + X(x.n).toFixed(1) + 'V' + y : 'M' + X(x.n).toFixed(1) + ' ' + y; });
+      var y = Y(t[t.length - 1].s[z.i]) + nudge;
+      o += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (won ? 3.4 : 2) * k + '" stroke-linejoin="round"/><circle cx="' + X(n1) + '" cy="' + y + '" r="' + (won ? 5.5 : 4) * k + '" fill="' + c + '" stroke="' + (won ? '#fff' : '#072442') + '" stroke-width="' + 1.5 * k + '"/>';
+      return { y: y, c: c, name: nameIn(s, z.id) };
+    }).sort(function (a, b) { return a.y - b.y; });
+    // Names that would sit on top of each other are nudged apart, then back up off the bottom.
+    var gap = Math.min(15 * k, (h - T - Bm) / ends.length), i;
+    for (i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gap);
+    for (i = ends.length - 1; i >= 0; i--) ends[i].y = Math.min(ends[i].y, i === ends.length - 1 ? h - Bm : ends[i + 1].y - gap);
+    ends.forEach(function (e) { o += '<circle cx="' + (w - Rt + 15 * k) + '" cy="' + e.y + '" r="' + 4 * k + '" fill="' + e.c + '"/><text x="' + (w - Rt + 23 * k) + '" y="' + (e.y + 4.3 * k) + '" fill="#fff">' + F.esc(e.name.length > 9 ? e.name.slice(0, 8) + '…' : e.name) + '</text>'; });
+    return o + '<path class="at" d="" stroke="#fff" stroke-width="' + k + '" stroke-dasharray="' + 3 * k + ' ' + 3 * k + '"/></svg>';
+  };
+
   // The game's mark: a little island hex with a settlement on it.
   F.logo = function () {
     return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#efdcaa"/><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="#2a8fd0"/><polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="#7fc04b" stroke="#efdcaa" stroke-width="4"/><polygon points="38,62 38,46 50,35 62,46 62,62" fill="#e63946" stroke="#1b120a" stroke-width="4" stroke-linejoin="round"/><path d="M38,46 L50,35 L62,46" fill="none" stroke="#8f1220" stroke-width="3.5" stroke-linejoin="round"/></svg>';
@@ -468,7 +524,7 @@
 (function () {
   'use strict';
   var HUB = 'https://friendgamenight.onrender.com/';
-  var GN = { phone: 'top-left', tv: 'top-center', dock: '#hud .in', before: '.menu', cls: '' };
+  var GN = { phone: 'top-left', tv: 'top-center', dock: '.view.on .bar-l, #hud .in', before: '.mark, .menu', cls: '' };
   // phone/tv: top-left, top-center, top-right, bottom-left… for the loose button.
   // dock: selectors (comma = try in order) for a bar on the phone page to sit in; before: put it
   // in front of this child (else first); cls: the game's own small round button class.

@@ -19,7 +19,17 @@ Legendary Friends and Friend Bingo: one small Node server, one page for phones, 
 4. Optional: open `/tv` on a computer plugged into a TV and choose **Show a game from a phone**.
    You can also start the room from the TV page instead, like the other games.
 
-There is a **?** on every phone with the rules and what everything costs.
+There is a **?** on every phone with the rules and what everything costs. The **≡** next to it has
+the room code, sound, leaving the game and, for the captain, pausing and saving.
+
+### Pausing and admin controls
+
+- The captain (from their menu) or the TV that started the room can **pause**. Clocks, bots and moves
+  all stop until someone resumes.
+- **Admin controls** are in every phone's menu, behind a PIN. Pause, make a move for someone who's
+  stuck, add a minute, give or take a point, pick a new captain, rename, kick or block players, and
+  finish or end the game. Set the PIN on the server as `ADMIN_PIN` (Render: Environment). Without
+  it the panel stays locked.
 
 ### On your phone
 
@@ -77,7 +87,7 @@ can't pay everyone a resource, nobody gets it; you can only win on your own turn
   the turn for them.
 - **The server restarts mid-game:** every phone (and the TV, if it started the room) holds a
   sealed copy of the game and hands it back. The game carries on with the same code.
-- **Out of time tonight:** the captain's menu has **Save the game for another night**. It is
+- **Out of time tonight:** the captain's menu (**≡**) has **Save the game for another night**. It is
   saved on that phone (or TV). Resume it from the start screen; everyone joins the new code with
   their old names.
 
@@ -100,9 +110,12 @@ version.
 | `server.js` | Rooms, turns, dice, the robber, trading, bots, backups. The only source of truth. |
 | `rules.js` | The map and the rules the server and both pages share. |
 | `common.js` | Shared by both pages: connection, dialogs, sounds, icons, drawing the island. |
+| `admin.js` | The admin panel, server side: the PIN and what an admin may do. Same file in every earlier game. |
+| `party.js` | The menu, How to play, pop-up sheets, admin panel and pause screen on the phone. Same file in every earlier game. |
 | `index.html` | The phone page. |
 | `tv.html` | The big-screen page. |
 | `style.css` | The shared look and the fonts (Germania One and Rubik, both open source). |
-| `test/play.js` | The tests. |
+| `test/play.js` | Scripted games and whole bot games. |
+| `test/admin.js` | The admin panel, pausing and the recap. |
 
 All the artwork is drawn in code for this game. Sounds are synthesized in the browser.

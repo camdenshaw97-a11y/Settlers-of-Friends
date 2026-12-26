@@ -21,6 +21,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #0629
   --ink: #ffffff; --ink2: #e8f2fc; --ink3: #bcd6ee; --muted: #86aed3; --muted2: #5d8bb5; --faint: #3b6792;
   --display: 'Germania One', 'Impact', 'Arial Black', sans-serif;
   --text: 'Rubik', 'Segoe UI', Helvetica, Arial, sans-serif;
+  /* the menu, the sheets and the pause screen (party.js) */
+  --pt-ink: #04203c; --pt-bg: #0d3257; --pt-panel: #17497a; --pt-edge: var(--edge2); --pt-text: var(--ink); --pt-muted: var(--ink3);
+  --pt-hi: var(--gold); --pt-hi-ink: var(--gold-ink); --pt-bad: #c2303c; --pt-display: var(--display); --pt-font: var(--text); --pt-case: uppercase; --pt-r: 22px; --pt-br: 14px;
   --r: 20px; --r2: 14px; --r3: 10px;
 }
 
