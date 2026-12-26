@@ -1,6 +1,6 @@
 # Changes
 
-## 1.5.0 — December 26, 2026
+## 1.6.0 — December 26, 2026
 
 **The look and controls of the newer games**
 - **New TV lobby**: six seats in everyone's colors, the game in four steps, and the settings as tiles. Click one to change it. The small print during the game is bigger.
@@ -12,6 +12,16 @@
 - With the turn clock on, "YOUR TURN" is no longer cut short at the top of the phone.
 - Fixed: a phone that was kicked could rejoin with its old key.
 - The admin panel needs `ADMIN_PIN` set on the server. Without it the panel stays locked and the game plays as before.
+
+## 1.5.0 — December 26, 2026
+
+**A walkthrough for first-time hosts**
+- The TV now walks people through the start, one step at a time: whoever is in charge scans in first, then everyone else joins,
+  and it says who has to tap start. It leaves by itself when the game starts.
+- On the phone in charge, a card says what to do next, with a start button when the game is ready.
+- "Skip the walkthrough" (TV) and "Hide" (phone) are remembered. A small button brings it back.
+- Opening the TV page on a phone now offers to set that phone up as the TV, full screen, from Game Night.
+- It is the same file, guide.js, in every game. It only reads the lobby and presses its buttons.
 
 ## 1.4.0 — December 17, 2026
 
