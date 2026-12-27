@@ -276,7 +276,7 @@
     var c = count(g, pid), n = c.settlement + 2 * c.city;
     if (g.longest && g.longest.pid === pid) n += 2;
     if (g.army && g.army.pid === pid) n += 2;
-    return n;
+    return n + ((g.players && g.players[pid] && g.players[pid].adj) || 0);      // and anything an admin put right
   }
 
   // The longest unbroken trail of one player's roads. Another player's building cuts a trail in two.

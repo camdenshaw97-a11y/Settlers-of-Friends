@@ -22,8 +22,8 @@ button { font-family: inherit; }
 #start .logo .mk { width: 200px; height: 200px; }
 #start .logo b { font-size: 132px; white-space: nowrap; }
 #start .logo small { font-size: 28px; margin-top: 20px; }
-#start .tag { font: 600 30px/1.4 var(--text); color: var(--ink2); margin: 34px 0 8px; }
-#start p { font: 400 24px/1.4 var(--text); color: var(--ink3); margin: 6px 0; }
+#start .tag { font: 600 34px/1.4 var(--text); color: var(--ink2); margin: 40px 0 8px; padding: 0; background: none; letter-spacing: 0; text-transform: none; }
+#start p { font: 400 27px/1.4 var(--text); color: var(--ink3); margin: 6px 0; }
 #start .row { display: flex; gap: 20px; justify-content: center; margin-top: 36px; flex-wrap: wrap; }
 #start .btn { font-size: 30px; padding: 26px 50px; }
 #start .btn.ghost, #start .btn.paper { font-size: 25px; padding: 26px 38px; }
@@ -34,49 +34,72 @@ button { font-family: inherit; }
 #tvSaves .sv { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; border-radius: 16px; background: var(--slab); box-shadow: inset 0 0 0 2px var(--edge); font: 600 20px/1.3 var(--text); text-align: left; }
 #tvSaves .sv small { display: block; color: var(--muted); font-size: 16px; font-weight: 400; }
 #tvSaves .btn { font-size: 18px; padding: 14px 18px; }
-#ver { position: absolute; right: 40px; bottom: 28px; font: 800 14px/1 var(--text); letter-spacing: .35em; color: var(--muted2); }
+#ver { position: absolute; right: 40px; bottom: 28px; font: 800 18px/1 var(--text); letter-spacing: .14em; color: var(--muted); }
 
-/* ---- lobby */
-#lobby .head { position: absolute; left: 60px; top: 36px; }
-#lobby .head .logo .mk { width: 84px; height: 84px; }
-#lobby .head .logo b { font-size: 56px; }
-#lobby .head .logo small { font-size: 15px; margin-top: 10px; }
-#lobby .join { position: absolute; left: 60px; top: 160px; width: 520px; height: 880px; padding: 40px 34px; box-sizing: border-box; text-align: center; }
-#lobby .join h3 { font: 800 22px/1 var(--text); letter-spacing: .32em; color: var(--ink-p2); margin: 0 0 24px; }
-.qrbig { width: 330px; height: 330px; background: #fff; padding: 14px; box-sizing: border-box; display: block; margin: 0 auto; border-radius: 22px; box-shadow: inset 0 0 0 3px var(--parch3); }
-#lobby .join .or { font: 400 24px/1.4 var(--text); color: var(--ink-p2); margin: 22px 0 10px; }
-#lobby .join .or b { color: var(--ink-p); font-weight: 800; }
+/* ---- lobby: the join card, who's at the table, and tonight's settings */
+#lobby.on { display: flex; gap: 44px; padding: 46px 60px; box-sizing: border-box; align-items: stretch; }
+#lobby .join { flex: none; width: 500px; padding: 44px 36px 36px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; animation: joinIn .5s cubic-bezier(.2, .9, .3, 1) backwards; }
+@keyframes joinIn { from { opacity: 0; transform: translateY(30px); } }
+#lobby .join h3 { font: 400 52px/1 var(--display); letter-spacing: .04em; color: var(--ink-p); margin: 0; }
+.qrbig { width: 404px; height: 404px; background: #fff; padding: 16px; box-sizing: border-box; display: block; margin: 28px auto; border-radius: 26px; box-shadow: inset 0 0 0 3px var(--parch3); }
+#lobby .or { font: 600 27px/1.4 var(--text); color: var(--ink-p2); }
+#lobby .or b { color: var(--ink-p); font-weight: 800; overflow-wrap: anywhere; }
 .code { display: flex; gap: 12px; justify-content: center; }
-.code span { width: 96px; height: 116px; display: flex; align-items: center; justify-content: center; font: 400 84px/1 var(--display); color: var(--ink-p); background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 3px var(--parch3), inset 0 -6px 0 rgba(0, 0, 0, .08); animation: codeIn .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+#lobby .code { margin-top: 24px; }
+.code span { width: 96px; height: 116px; display: flex; align-items: center; justify-content: center; font: 400 84px/1 var(--display); color: var(--ink-p); background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 3px var(--parch3), inset 0 -6px 0 rgba(122, 90, 44, .15); animation: codeIn .5s cubic-bezier(.3, 1.4, .5, 1) backwards; }
 .code span:nth-child(2) { animation-delay: .07s; } .code span:nth-child(3) { animation-delay: .14s; } .code span:nth-child(4) { animation-delay: .21s; }
 @keyframes codeIn { from { transform: translateY(30px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-#lobby .join .tip { font: 400 20px/1.45 var(--text); color: var(--ink-p2); margin-top: 26px; }
-#lobby .pods { position: absolute; left: 610px; top: 160px; width: 560px; height: 880px; padding: 30px 30px; box-sizing: border-box; }
-#lobby h4 { display: flex; justify-content: space-between; align-items: center; font: 800 20px/1 var(--text); letter-spacing: .3em; color: var(--gold); margin: 0 0 22px; }
-#lobby h4 small { font: 600 18px/1 var(--text); letter-spacing: 0; color: var(--muted); }
-#podList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-#podList li { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border-radius: 999px; background: var(--pit); font: 400 34px/1 var(--display); letter-spacing: .03em; animation: slideIn .3s ease-out both; }
-#podList li .med { font-size: 28px; }
-#podList li b { flex: 1; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#podList li.off { opacity: .5; }
-#podList li.empty { background: transparent; box-shadow: inset 0 0 0 2px var(--edge); color: var(--muted2); font: 400 22px/1 var(--text); height: 68px; box-sizing: border-box; padding-left: 30px; border-style: dashed; }
-#podList .tag { font-size: 14px; }
-#podList .lvl { flex: none; display: flex; align-items: center; gap: 6px; }
-#podList .lvl b { flex: none; overflow: visible; width: 62px; font: 800 11px/1 var(--text); letter-spacing: .1em; color: var(--gold); text-align: right; }
-#podList .lvl input { width: 78px; accent-color: var(--gold); cursor: pointer; }
 @keyframes slideIn { from { transform: translateX(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
-#lobby .pods .foot { position: absolute; left: 30px; right: 30px; bottom: 28px; display: flex; gap: 12px; align-items: center; }
-#lobby .pods .foot .chip { font-size: 18px; padding: 14px 20px; }
-#lobby .pods .foot .btn { margin-left: auto; font-size: 26px; padding: 20px 30px; }
-#lobby .setup { position: absolute; left: 1200px; top: 160px; width: 660px; height: 880px; padding: 30px 30px; box-sizing: border-box; overflow: hidden; }
-.opt { margin-bottom: 20px; }
-.opt label { display: block; font: 800 15px/1 var(--text); letter-spacing: .26em; color: var(--ink3); margin-bottom: 12px; }
-.opt .chips { display: flex; flex-wrap: wrap; gap: 9px; }
-.opt .chip { font-size: 20px; padding: 13px 20px; }
-.opt small { display: block; font: 400 16px/1.4 var(--text); color: var(--muted); margin-top: 9px; }
-#lobby .setup .ro { font: 400 24px/1.5 var(--text); color: var(--ink3); }
-#lobby .setup .how { font: 400 18px/1.45 var(--text); color: var(--muted); margin: 0; padding-top: 16px; box-shadow: inset 0 1.5px 0 var(--edge); }
-#lobby .setup .how b { color: var(--ink2); }
+#lobby .tip { margin-top: auto; font: 600 23px/1.4 var(--text); color: var(--ink-p2); }
+#lobby .main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+#lobby .hero { display: flex; align-items: center; gap: 32px; }
+#lobby .hero .mk { width: 146px; height: 146px; flex: none; filter: drop-shadow(0 8px 16px #000a); animation: bobble 6s ease-in-out infinite; } #lobby .hero .mk svg { width: 100%; height: 100%; display: block; }
+@keyframes bobble { 50% { transform: translateY(-7px); } }
+#lobby .hero b { display: block; font: 400 106px/1 var(--display); letter-spacing: .02em; color: #fff; text-shadow: 0 5px 0 #0a3a66, 0 10px 0 #062546, 0 18px 30px #000a; white-space: nowrap; }
+#lobby .hero p { margin: 20px 0 0; font: 600 28px/1.3 var(--text); color: var(--gold); }
+#lobby .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#lobby .steps div { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--slab); box-shadow: inset 0 0 0 2px var(--edge); font: 600 23px/1.2 var(--text); color: #fff; }
+#lobby .steps i { flex: none; width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; background: var(--parch); box-shadow: inset 0 0 0 4px var(--wood); font: 400 30px/1 var(--display); color: var(--ink-p); }
+#lobby .pods h4 { display: flex; justify-content: space-between; align-items: center; min-height: 46px; margin: 0 0 14px; font: 400 36px/1 var(--display); letter-spacing: .04em; color: var(--gold); }
+#lobby .pods .bots { display: flex; gap: 10px; }
+#lobby .pods .chip { font-size: 21px; padding: 12px 20px; }
+#podList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#podList li { display: flex; align-items: center; gap: 16px; height: 98px; padding: 0 20px 0 16px; box-sizing: border-box; border-radius: 20px; background: var(--slab); box-shadow: inset 0 0 0 3px var(--c1, var(--edge)); min-width: 0; animation: codeIn .4s cubic-bezier(.3, 1.4, .5, 1); }
+#podList li .med { font-size: 28px; }
+#podList li .who { flex: 1; min-width: 0; }
+#podList li b { display: block; font: 400 34px/1.1 var(--display); letter-spacing: .03em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#podList li small { display: block; margin-top: 5px; font: 600 20px/1 var(--text); color: var(--gold); }
+#podList li.off { opacity: .5; }
+#podList li.empty { box-shadow: none; border: 2px dashed var(--edge2); background: none; color: var(--muted); font: 600 23px/1 var(--text); justify-content: center; animation: none; }
+#podList .lvl { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 5px; }
+#podList .lvl b { font: 600 20px/1 var(--text); letter-spacing: 0; color: var(--ink3); }
+#podList .lvl input { width: 120px; height: 18px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+#setup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#setup button { min-width: 0; padding: 15px 20px 16px; text-align: left; border: 0; border-radius: 18px; background: var(--slab); box-shadow: inset 0 0 0 2px var(--edge2); color: #fff; font: 400 28px/1.15 var(--display); letter-spacing: .03em; cursor: pointer; transition: transform .1s, filter .2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#setup button:hover:not(:disabled) { filter: brightness(1.2); } #setup button:active:not(:disabled) { transform: translateY(2px); } #setup button:disabled { cursor: default; }
+#setup small { display: block; margin-bottom: 8px; font: 600 20px/1 var(--text); letter-spacing: 0; color: var(--ink3); }
+#setup .wide { grid-column: 1 / -1; }
+#lobby .foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 96px; font: 600 26px/1.35 var(--text); color: var(--ink3); }
+#lobby .foot .btn { flex: none; font-size: 40px; padding: 28px 56px; }
+#choose { position: absolute; inset: 0; z-index: 57; display: none; align-items: center; justify-content: center; background: rgba(3, 14, 28, .84); }
+#choose.on { display: flex; }
+#choose .box { width: 860px; padding: 44px 48px; box-sizing: border-box; }
+#choose h3 { margin: 0; font: 400 54px/1.1 var(--display); color: var(--gold); letter-spacing: .03em; }
+#choose p { margin: 12px 0 26px; font: 600 25px/1.4 var(--text); color: var(--ink3); }
+#choose .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#choose .list button { padding: 25px 20px; border: 0; border-radius: 20px; background: var(--pit); box-shadow: inset 0 0 0 2px var(--edge2); color: #fff; font: 400 30px/1.15 var(--display); letter-spacing: .03em; cursor: pointer; }
+#choose .list button.on { background: var(--gold-bg); color: var(--gold-ink); box-shadow: none; }
+#choose .rules { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+#choose .rules button { display: flex; align-items: center; gap: 24px; padding: 20px 24px; border: 0; border-radius: 20px; background: var(--pit); box-shadow: inset 0 0 0 2px var(--edge2); color: #fff; text-align: left; font: 400 32px/1.15 var(--display); letter-spacing: .03em; cursor: pointer; }
+#choose .rules button.on { box-shadow: inset 0 0 0 4px var(--gold); } #choose .rules span { flex: 1; } #choose .rules small { display: block; margin-top: 8px; font: 600 22px/1.35 var(--text); letter-spacing: 0; color: var(--ink3); }
+#choose .rules i { flex: none; width: 84px; padding: 13px 0; text-align: center; border-radius: 999px; background: var(--panel2); font: 800 22px/1 var(--text); color: var(--ink3); } #choose .rules .on i { background: var(--gold-bg); color: var(--gold-ink); }
+#choose .done { display: block; margin: 28px auto 0; font-size: 30px; padding: 20px 60px; }
+
+/* ---- paused */
+#pause { position: absolute; inset: 0; z-index: 36; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: rgba(3, 14, 28, .84); text-align: center; }
+#pause.on { display: flex; }
+#pause b { font: 400 220px/1 var(--display); letter-spacing: .03em; color: var(--gold); text-shadow: 0 8px 0 #8a5a00, 0 16px 0 #3a2600; }
+#pause span { font: 600 38px/1.3 var(--text); color: #fff; }
 
 /* ---- game */
 #island { position: absolute; left: 14px; top: 14px; width: 1052px; height: 1052px; }
@@ -86,7 +109,7 @@ button { font-family: inherit; }
 #turnbar .med { font-size: 38px; }
 #turnbar .tx { flex: 1; min-width: 0; }
 #turnbar .tx b { display: block; font: 400 50px/1 var(--display); letter-spacing: .02em; color: var(--ink-p); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#turnbar .tx small { display: block; font: 600 22px/1.2 var(--text); color: var(--ink-p2); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#turnbar .tx small { display: block; font: 600 26px/1.2 var(--text); color: var(--ink-p2); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #turnbar .dice { display: flex; gap: 10px; font-size: 32px; align-items: center; }
 #turnbar .dice .sum { font: 400 64px/1 var(--display); color: var(--ink-p); margin-left: 8px; min-width: 60px; text-align: center; }
 #turnbar .dice .sum.seven { color: #c22a35; }
@@ -101,32 +124,32 @@ button { font-family: inherit; }
 .plate .med { font-size: 22px; }
 .plate .nm { flex: 1; min-width: 0; font: 400 32px/1 var(--display); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plate .pts { font: 400 58px/.8 var(--display); color: var(--gold); text-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
-.plate .pts small { font: 800 15px/1 var(--text); color: var(--muted); margin-left: 3px; }
-.plate .st { display: flex; gap: 16px; font: 800 19px/1 var(--text); color: var(--ink3); margin-top: 12px; align-items: center; }
+.plate .pts small { font: 800 20px/1 var(--text); color: var(--ink3); margin-left: 3px; }
+.plate .st { display: flex; gap: 15px; font: 800 22px/1 var(--text); color: var(--ink3); margin-top: 12px; align-items: center; }
 .plate .st span { display: flex; align-items: center; gap: 5px; }
 .plate .tags { position: absolute; left: 26px; bottom: 10px; display: flex; gap: 6px; }
-.plate .tags .tag { font-size: 12px; }
+.plate .tags .tag { font-size: 15px; letter-spacing: .04em; }
 .plate .tags .tag.red { background: var(--red-bg); }
 .plate .float { right: 20px; top: 60px; font-size: 36px; }
 #mid { flex: 1; min-height: 0; padding: 18px 22px; display: flex; flex-direction: column; overflow: hidden; }
-#mid h5 { font: 800 15px/1 var(--text); letter-spacing: .3em; color: var(--gold); margin: 0 0 12px; display: flex; justify-content: space-between; }
-#mid h5 small { color: var(--muted); letter-spacing: .1em; }
+#mid h5 { font: 800 19px/1 var(--text); letter-spacing: .1em; color: var(--gold); margin: 0 0 12px; display: flex; justify-content: space-between; }
+#mid h5 small { color: var(--ink3); letter-spacing: .04em; }
 #deal { flex: none; }
 #deal .swap { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 16px; margin-bottom: 10px; }
 #deal .swap .med { font-size: 22px; }
 #deal .swap > b { font: 400 28px/1 var(--display); color: var(--ink-p); }
 #deal .swap .cs { display: flex; gap: 14px; font-size: 17px; align-items: center; }
-#deal .swap .for { font: 800 14px/1 var(--text); letter-spacing: .2em; color: var(--ink-p2); }
+#deal .swap .for { font: 800 18px/1 var(--text); letter-spacing: .06em; color: var(--ink-p2); }
 #deal .res { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-#deal .res span { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--pit); font: 800 16px/1 var(--text); color: var(--ink3); }
+#deal .res span { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--pit); font: 800 19px/1 var(--text); color: var(--ink3); }
 #deal .res span .med { font-size: 13px; }
 #deal .res span.yes { background: var(--green-bg); color: #fff; } #deal .res span.no { opacity: .55; } #deal .res span.counter { background: var(--gold-bg); color: var(--gold-ink); }
-#deal .quiet { font: 400 20px/1.4 var(--text); color: var(--muted); margin: 0 0 12px; }
+#deal .quiet { font: 400 22px/1.4 var(--text); color: var(--ink3); margin: 0 0 12px; }
 #log { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-#log .line { font: 400 21px/1.3 var(--text); color: var(--ink3); padding: 5px 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; animation: slideIn .3s ease-out both; flex: none; }
+#log .line { font: 400 23px/1.3 var(--text); color: var(--ink3); padding: 5px 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; animation: slideIn .3s ease-out both; flex: none; }
 #log .line:last-child { color: #fff; font-weight: 600; }
-#log .line.trade { color: #a8f0c0; } #log .line.robber, #log .line.seven { color: #ffb0b0; } #log .line.crown, #log .line.end { color: var(--gold); } #log .line.auto, #log .line.offer { color: var(--muted); }
-#bankbar { flex: none; height: 76px; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-radius: 20px; background: var(--pit); font: 800 15px/1 var(--text); letter-spacing: .24em; color: var(--muted); }
+#log .line.trade { color: #a8f0c0; } #log .line.robber, #log .line.seven { color: #ffb0b0; } #log .line.crown, #log .line.end { color: var(--gold); } #log .line.auto, #log .line.offer { color: #9cc0e2; }
+#bankbar { flex: none; height: 76px; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-radius: 20px; background: var(--pit); font: 800 20px/1 var(--text); letter-spacing: .08em; color: var(--ink3); }
 #bankbar .rc { font-size: 15px; }
 #bankbar .sp { flex: 1; }
 #bankbar > b { color: var(--gold); font: 400 26px/1 var(--display); letter-spacing: .04em; }
@@ -160,29 +183,32 @@ button { font-family: inherit; }
 #intro .rw .die { font-size: 22px; }
 #intro .rw .sum { width: 60px; text-align: right; font-size: 44px; }
 #intro .rw.first { color: #b37400; }
-#intro .rw.first b::after { content: 'GOES FIRST'; font: 800 15px/1 var(--text); letter-spacing: .2em; margin-left: 14px; vertical-align: middle; white-space: nowrap; }
+#intro .rw.first b::after { content: 'GOES FIRST'; font: 800 19px/1 var(--text); letter-spacing: .06em; margin-left: 14px; vertical-align: middle; white-space: nowrap; }
 #intro .rw b { white-space: nowrap; }
 #over { position: absolute; inset: 0; z-index: 35; display: none; background: rgba(3, 14, 28, .82); }
 #over.on { display: block; animation: dlgIn .4s ease-out; }
-#over .in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1500px; padding: 44px 54px 40px; box-sizing: border-box; }
-#over .kicker { text-align: center; color: var(--ink-p2); font-size: 20px; }
-#over h1 { font: 400 130px/1 var(--display); margin: 14px 0 30px; text-align: center; color: #b37400; text-shadow: 0 5px 0 rgba(0, 0, 0, .12); white-space: nowrap; }
-#over h1 .med { font-size: 54px; vertical-align: 14px; margin-right: 22px; }
-#over .two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
-#over h4 { font: 800 16px/1 var(--text); letter-spacing: .3em; color: var(--ink-p2); margin: 0 0 12px; }
+#over .in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1720px; padding: 32px 54px 34px; box-sizing: border-box; }
+#over .kicker { text-align: center; color: var(--ink-p2); font-size: 22px; letter-spacing: .14em; }
+#over h1 { font: 400 104px/1 var(--display); margin: 8px 0 20px; text-align: center; color: #b37400; text-shadow: 0 5px 0 rgba(0, 0, 0, .12); white-space: nowrap; }
+#over h1 .med { font-size: 44px; vertical-align: 10px; margin-right: 22px; }
+#over .two { display: grid; grid-template-columns: 560px 1fr; gap: 40px; }
+#over h4 { font: 400 28px/1 var(--display); letter-spacing: .04em; color: var(--ink-p2); margin: 0 0 12px; } #over h4 + * + h4, #over .dice4 { margin-top: 22px; }
+#over .story { padding: 20px 26px 16px; border-radius: 20px; background: linear-gradient(170deg, #0d3257, #072442); }
+#over .story h4 { margin: 0; font-size: 32px; color: var(--gold); } #over .story p { margin: 8px 0 10px; font: 600 22px/1.35 var(--text); color: var(--ink2); } #over .story svg { display: block; width: 100%; }
+#over .aws + *, #over .story + .aws { margin-top: 18px; }
 #over .standings > div { display: flex; align-items: center; gap: 16px; padding: 10px 4px; box-shadow: inset 0 -1.5px 0 rgba(122, 90, 44, .25); font: 400 32px/1 var(--display); }
 #over .standings .num { width: 30px; color: var(--ink-p2); }
 #over .standings .med { font-size: 20px; }
 #over .standings b { flex: 1; font-weight: 400; }
-#over .standings b small { font: 600 16px/1 var(--text); color: var(--ink-p2); margin-left: 12px; }
+#over .standings b small { font: 600 19px/1 var(--text); color: var(--ink-p2); margin-left: 12px; }
 #over .standings .sc { font-size: 44px; }
-#over .aws { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#over .aws { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 #over .aw { padding: 12px 16px; border-radius: 14px; background: rgba(122, 90, 44, .13); }
-#over .aw small { display: block; font: 800 13px/1 var(--text); letter-spacing: .2em; color: #8a5a12; }
+#over .aw small { display: block; font: 800 17px/1 var(--text); letter-spacing: .06em; color: #8a5a12; }
 #over .aw b { display: block; font: 400 28px/1.1 var(--display); margin: 6px 0 4px; }
-#over .aw i { font: 400 16px/1.2 var(--text); font-style: normal; color: var(--ink-p2); }
-#over .hist { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin-top: 20px; }
-#over .hist div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; font: 800 15px/1 var(--text); color: var(--ink-p2); height: 100%; }
+#over .aw i { font: 400 20px/1.2 var(--text); font-style: normal; color: var(--ink-p2); }
+#over .hist { display: flex; align-items: flex-end; gap: 6px; height: 150px; margin-top: 14px; }
+#over .hist div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; font: 800 19px/1 var(--text); color: var(--ink-p2); height: 100%; }
 #over .hist i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: #b9a370; min-height: 3px; }
 #over .hist .red i { background: #d9534f; } #over .hist .seven i { background: #2d2014; }
 #over .row { display: flex; gap: 16px; justify-content: center; margin-top: 30px; }
@@ -191,7 +217,7 @@ button { font-family: inherit; }
 .confetti { position: absolute; top: -30px; width: 14px; height: 22px; z-index: 45; pointer-events: none; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(1160px) rotate(720deg); } }
 
-#btnQr { position: absolute; left: 30px; bottom: 26px; z-index: 20; display: none; font: 800 13px/1 var(--text); letter-spacing: .2em; padding: 12px 16px; border: 0; border-radius: 999px; background: rgba(4, 26, 51, .75); color: var(--ink3); box-shadow: inset 0 0 0 1.5px var(--edge2); cursor: pointer; }
+#btnQr { position: absolute; left: 30px; bottom: 26px; z-index: 20; display: none; font: 800 18px/1 var(--text); letter-spacing: .06em; padding: 13px 18px; border: 0; border-radius: 999px; background: rgba(4, 26, 51, .75); color: var(--ink3); box-shadow: inset 0 0 0 1.5px var(--edge2); cursor: pointer; }
 #btnQr.on { display: block; }
 #qrBig { position: absolute; inset: 0; z-index: 50; display: none; background: #000d; align-items: center; justify-content: center; }
 #qrBig.on { display: flex; }
@@ -207,7 +233,8 @@ button { font-family: inherit; }
 #soundTip.on { display: block; }
 #tools { position: absolute; right: 24px; bottom: 16px; z-index: 55; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; }
 #tools.show { opacity: 1; }
-#tools .chip { background: rgba(4, 26, 51, .92); font-size: 15px; }
+#lobby.on ~ #tools { top: 14px; bottom: auto; }
+#tools .chip { background: rgba(4, 26, 51, .92); font-size: 18px; }
 </style>
 </head>
 <body>
@@ -231,16 +258,20 @@ button { font-family: inherit; }
   </section>
 
   <section class="screen" id="lobby">
-    <div class="head"><div class="logo"><div class="mk" data-logo></div><b data-title><span></span><small data-sub></small></b></div></div>
     <div class="join paper">
       <h3>SCAN TO JOIN</h3>
       <img class="qrbig" id="qr" alt="QR code to join">
-      <div class="or">or go to <b id="joinUrl"></b><br>and enter the room code</div>
+      <div class="or">or go to <b id="joinUrl"></b><br>and type the code</div>
       <div class="code" id="codeBig"></div>
-      <div class="tip">2 to 6 players, one phone each.<br>Your cards stay secret on your phone.</div>
+      <div class="tip">Your cards stay secret on your phone. Pick your color there too.</div>
     </div>
-    <div class="pods panel"><h4><span>AT THE TABLE</span><small id="podHead"></small></h4><ul id="podList"></ul><div class="foot" id="podFoot"></div></div>
-    <div class="setup panel" id="setup"></div>
+    <div class="main">
+      <div class="hero"><div class="mk" data-logo></div><div><b data-name></b><p>Settle the island, trade for what you’re missing, and out-build your friends.</p></div></div>
+      <div class="steps" id="steps"></div>
+      <div class="pods"><h4><span id="podHead"></span><span class="bots"><button class="chip" id="btnUnbot" style="display:none">− Remove a bot</button><button class="chip" id="btnBot">+ Add a bot</button></span></h4><ul id="podList"></ul></div>
+      <div id="setup"></div>
+      <div class="foot"><span id="lobbyNote"></span><button class="btn" id="btnStart">Start the game</button></div>
+    </div>
   </section>
 
   <section class="screen" id="game">
@@ -256,13 +287,16 @@ button { font-family: inherit; }
     <div id="over"></div>
   </section>
 
+  <div id="pause"><b>PAUSED</b><span id="pauseBy"></span></div>
   <div id="banner"><div></div></div>
   <div id="flash"></div>
   <button id="btnQr">JOIN CODE</button>
   <div id="qrBig"><div class="in"><h3>SCAN TO GET BACK IN</h3><img id="qrBigImg" alt="QR code to join"><div class="u">or go to <b id="qrUrl"></b></div><div class="code" id="qrCode"></div><p>Join with the name you were playing as to get your seat back. Click anywhere to close.</p></div></div>
+  <div id="choose"><div class="box panel"></div></div>
   <div id="offline">Reconnecting…</div>
   <div id="soundTip">The game just updated itself. Click or press any key to turn the sound back on.</div>
   <div id="tools">
+    <button class="chip" id="btnPause" style="display:none">Pause</button>
     <button class="chip" id="btnTime" style="display:none">+1 minute</button>
     <button class="chip" id="btnSave" style="display:none">Save game</button>
     <button class="chip" id="btnEnd" style="display:none">End game</button>
@@ -289,6 +323,7 @@ button { font-family: inherit; }
   document.querySelectorAll('[data-title] > span').forEach(function (n) { n.textContent = F.TITLE; });
   document.querySelectorAll('[data-sub]').forEach(function (n) { n.textContent = F.SUB; });
   document.querySelectorAll('[data-logo]').forEach(function (n) { n.innerHTML = F.logo(); });
+  document.querySelectorAll('[data-name]').forEach(function (n) { n.textContent = F.TITLE; });
   $('#ver').textContent = 'VERSION ' + F.VERSION;
 
   function scale() { stage.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080)); }
@@ -298,6 +333,8 @@ button { font-family: inherit; }
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (n) { n.classList.toggle('on', n.id === id); });
     var g = S && S.game, live = id === 'game' && g && S.phase !== 'gameOver';
+    $('#btnPause').style.display = live && admin ? '' : 'none';
+    $('#btnPause').textContent = S && S.paused ? 'Resume' : 'Pause';
     $('#btnEnd').style.display = live && admin ? '' : 'none';
     $('#btnSave').style.display = live && admin ? '' : 'none';
     $('#btnTime').style.display = live && admin && g.clock ? '' : 'none';
@@ -446,18 +483,15 @@ button { font-family: inherit; }
     fresh.forEach(function (e) { has[e.type] = e; });
     if (has.restored) banner('WE’RE BACK!', 2600, 'good', 'RIGHT WHERE WE LEFT OFF');
     if (has.loaded) banner('SAVED GAME LOADED', 3000, 'good', 'JOIN WITH YOUR OLD NAMES');
+    $('#pause').classList.toggle('on', !!S.paused);
+    $('#pauseBy').textContent = S.paused ? (nameOf(S.captain) !== '?' ? nameOf(S.captain) + ' can carry on from their phone.' : 'Everything is right where you left it.') : '';
+    if (S.phase !== 'lobby') closeChoose();
     if (S.phase === 'lobby') { confetti(false); renderLobby(S); show('lobby'); fresh.forEach(function (e) { if (e.type === 'joined') sfx.join(); }); return; }
     show('game');
     sounds(fresh);
     renderGame(has);
   }
 
-  var OPT = {
-    target: { label: 'POINTS TO WIN', names: { 8: 'Quick · 8', 10: 'Standard · 10', 12: 'Long · 12' }, about: { 8: 'About 40 minutes.', 10: 'The real thing: about an hour.', 12: 'For a long night.' } },
-    board: { label: 'THE ISLAND', names: { starter: 'Starter', balanced: 'Balanced', random: 'Random' }, about: { starter: 'The same fair island every game. Good for learning.', balanced: 'A new island each game, dealt to be fair.', random: 'A new island each game. Anything goes.' } },
-    trading: { label: 'TRADING', names: { official: 'Official', open: 'Open table' }, about: { official: 'Every trade includes the player whose turn it is.', open: 'Any two players can trade at any time.' } },
-    turn: { label: 'TURN CLOCK', names: { 0: 'Off', 60: '1 min', 90: '90 s', 120: '2 min', 180: '3 min' }, about: {} }
-  };
   function codeSpans(el, code) { if (el.textContent !== code) el.innerHTML = code.split('').map(function (c) { return '<span>' + esc(c) + '</span>'; }).join(''); }
   function renderLobby(s) {
     var url = location.origin + '/?code=' + s.code, st = s.settings;
@@ -465,32 +499,44 @@ button { font-family: inherit; }
     var qr = '/qr.svg?u=' + encodeURIComponent(url);
     if ($('#qr').getAttribute('src') !== qr) { $('#qr').src = qr; $('#qrBigImg').src = qr; }
     $('#joinUrl').textContent = location.host; $('#qrUrl').textContent = location.host; codeSpans($('#qrCode'), s.code);
-    $('#podHead').textContent = s.players.length + ' of ' + s.maxPlayers + (s.players.length > 4 ? ' · the big island' : '');
-    var rows = s.players.map(function (p) { return '<li data-key="p' + p.id + '" class="' + (p.on ? '' : 'off') + '">' + med(p.id) + '<b>' + esc(p.name) + '</b>' + (p.bot ? '<span class="tag">BOT</span>' + F.botSlider(p, admin) : '') + (p.id === s.captain ? '<span class="tag gold">CAPTAIN</span>' : '') + '</li>'; });
-    for (var i = s.players.length; i < Math.max(4, Math.min(s.maxPlayers, s.players.length + 1)); i++) rows.push('<li class="empty" data-key="e' + i + '">Waiting for a player…</li>');
+    $('#podHead').textContent = s.players.length ? s.players.length + ' of ' + s.maxPlayers + ' at the table' + (s.players.length > 4 ? ' · the big island' : '') : 'Who’s in?';
+    var rows = s.players.map(function (p) { return '<li data-key="p' + p.id + '" class="' + (p.on ? '' : 'off') + '" style="--c1:' + F.colorOf(p).c1 + '">' + med(p.id) + '<div class="who"><b>' + esc(p.name) + '</b>' + (p.bot ? F.botSlider(p, admin) : p.id === s.captain ? '<small>Captain</small>' : '') + '</div></li>'; });
+    for (var i = s.players.length; i < s.maxPlayers; i++) rows.push('<li class="empty" data-key="e' + i + '">' + (i < s.minPlayers ? 'Waiting for a player' : 'Open seat') + '</li>');
     F.morph($('#podList'), rows.join(''));
-    F.morph($('#podFoot'), admin ? '<button class="chip" data-a="addBot"' + (s.players.length >= s.maxPlayers ? ' disabled' : '') + '>+ ADD A BOT</button>' + (s.players.some(function (p) { return p.bot; }) ? '<button class="chip dim" data-a="removeBot">− REMOVE</button>' : '') + '<button class="btn" data-a="start"' + (s.players.length < s.minPlayers ? ' disabled' : '') + '>' + (s.players.length < s.minPlayers ? 'Need ' + s.minPlayers + ' players' : 'Start the game') + '</button>' : '<span style="font:400 20px/1.4 var(--text);color:var(--muted)">' + (s.captain ? esc(nameOf(s.captain)) + ' starts the game from their phone.' : 'The first player in is the captain.') + '</span>');
-    var h = '<h4><span>GAME SETTINGS</span><small>' + (admin ? 'Click to change' : 'Set on the captain’s phone') + '</small></h4>';
-    ['target', 'board', 'trading', 'turn'].forEach(function (k) {
-      h += '<div class="opt"><label>' + OPT[k].label + '</label><div class="chips">' + s.choices[k].map(function (v) { return '<button class="chip' + (st[k] === v ? ' on' : '') + '" data-k="' + k + '" data-v="' + v + '"' + (admin ? '' : ' disabled') + '>' + OPT[k].names[v] + '</button>'; }).join('') + '</div>' + (OPT[k].about[st[k]] ? '<small>' + OPT[k].about[st[k]] + '</small>' : '') + '</div>';
-    });
-    h += '<div class="opt"><label>HOUSE RULES</label><div class="chips"><button class="chip' + (st.friendly ? ' on' : '') + '" data-tog="friendly"' + (admin ? '' : ' disabled') + '>Friendly robber</button><button class="chip' + (st.dice === 'balanced' ? ' on' : '') + '" data-dice="1"' + (admin ? '' : ' disabled') + '>Balanced dice</button><button class="chip' + (st.special ? ' on' : '') + '" data-tog="special"' + (admin ? '' : ' disabled') + '>Extra build phase</button></div><small>Friendly robber leaves players with 2 points or fewer alone. Balanced dice makes each number come up as often as it should. The extra build phase is the official rule for 5 or 6 players.</small></div>';
-    h += '<p class="how"><b>New to this?</b> Roll, collect from the hexes your buildings touch, trade for what you’re missing, and build. First to ' + st.target + ' points wins. Every phone has a “?” with the full rules.</p>';
-    F.morph($('#setup'), h);
+    var bots = s.players.filter(function (p) { return p.bot; }).length, few = s.players.length < s.minPlayers;
+    $('#btnBot').style.display = admin && s.players.length < s.maxPlayers ? '' : 'none'; $('#btnUnbot').style.display = admin && bots ? '' : 'none';
+    $('#btnStart').style.display = admin ? '' : 'none'; $('#btnStart').disabled = few;
+    $('#lobbyNote').textContent = few ? 'You need at least ' + s.minPlayers + ' players. Bots count.' : admin ? 'Start here, or from ' + (s.captain ? nameOf(s.captain) + '’s phone.' : 'the captain’s phone.') : nameOf(s.captain) + ' starts the game from their phone.';
+    F.morph($('#steps'), ['Roll the dice', 'Collect what your land makes', 'Trade for what’s missing', 'Build to ' + st.target + ' points to win'].map(function (t, i) { return '<div><i>' + (i + 1) + '</i>' + t + '</div>'; }).join(''));
+    F.morph($('#setup'), ['target', 'board', 'trading', 'turn'].map(function (k) { return tile(k, F.OPT[k].label, F.OPT[k].names[st[k]]); }).join('') + tile('house', 'House rules', F.houseText(st), 'wide'));
+    if (choosing === 'house') paintHouse();
   }
-  function saveSettings(st) { F.store.set('sof.settings', st); conn.send({ t: 'h', a: 'settings', settings: st }); }
-  $('#setup').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b || b.disabled || !S || !admin) return;
-    var st = Object.assign({}, S.settings);
-    if (b.hasAttribute('data-k')) { var v = b.getAttribute('data-v'); st[b.getAttribute('data-k')] = isNaN(Number(v)) ? v : Number(v); }
-    else if (b.hasAttribute('data-tog')) st[b.getAttribute('data-tog')] = !st[b.getAttribute('data-tog')];
-    else if (b.hasAttribute('data-dice')) st.dice = st.dice === 'balanced' ? 'random' : 'balanced';
-    sfx.tap(); saveSettings(st);
+  function tile(k, label, val, cls) { return '<button data-v="' + k + '" data-key="' + k + '" class="' + (cls || '') + '"' + (admin ? '' : ' disabled') + '><small>' + label + '</small>' + esc(val) + '</button>'; }
+  /* One tile opens this: a list of choices with the current one lit, or the house rules to switch on and off. */
+  var choosing = null;
+  function closeChoose() { choosing = null; $('#choose').classList.remove('on'); }
+  function paintHouse() {
+    F.morph($('#choose .box'), '<h3>House rules</h3><div class="rules">' + F.HOUSE.map(function (x) { var on = F.houseOn(S.settings, x.k); return '<button data-s="' + x.k + '" data-key="' + x.k + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '"><span>' + x.name + '<small>' + x.about + '</small></span><i>' + (on ? 'On' : 'Off') + '</i></button>'; }).join('') + '</div><button class="btn done" data-done="1">Done</button>');
+  }
+  function openChoose(k) {
+    choosing = k;
+    if (k === 'house') paintHouse();
+    else { var o = F.OPT[k]; F.morph($('#choose .box'), '<h3>' + o.label + '</h3><p>' + o.note + '</p><div class="list">' + S.choices[k].map(function (v, i) { return '<button data-i="' + i + '" class="' + (S.settings[k] === v ? 'on' : '') + '">' + o.names[v] + '</button>'; }).join('') + '</div>'); }
+    $('#choose').classList.add('on');
+  }
+  $('#choose').addEventListener('click', function (e) {
+    if (!S || !admin || e.target === this || e.target.closest('[data-done]')) return closeChoose();
+    var b = e.target.closest('button'); if (!b) return;
+    sfx.tap();
+    if (b.hasAttribute('data-s')) return saveSettings(F.houseFlip(S.settings, b.getAttribute('data-s')));
+    var st = Object.assign({}, S.settings); st[choosing] = S.choices[choosing][Number(b.getAttribute('data-i'))];
+    closeChoose(); saveSettings(st);
   });
+  function saveSettings(st) { F.store.set('sof.settings', st); conn.send({ t: 'h', a: 'settings', settings: st }); }
+  $('#setup').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b && !b.disabled && S && admin) { sfx.unlock(); openChoose(b.getAttribute('data-v')); } });
   F.wireBotSliders($('#podList'), function (m) { if (conn && admin) conn.send(m); });
-  $('#podFoot').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-a]'); if (!b || b.disabled || !conn) return;
-    sfx.unlock(); conn.send({ t: 'h', a: b.getAttribute('data-a') });
+  [['#btnBot', 'addBot'], ['#btnUnbot', 'removeBot'], ['#btnStart', 'start']].forEach(function (x) {
+    $(x[0]).addEventListener('click', function () { if (!conn || !admin) return; sfx.unlock(); conn.send({ t: 'h', a: x[1] }); });
   });
 
   /* ------------------------------------------------------------ the game */
@@ -539,7 +585,7 @@ button { font-family: inherit; }
   function tickClock() {
     var el = $('#clk');
     if (!el || !S || !S.game || !S.game.clock) return;
-    var left = Math.max(0, S.game.clock.left - (Date.now() - clockAt));
+    var left = Math.max(0, S.game.clock.left - (S.paused ? 0 : Date.now() - clockAt));
     el.textContent = F.clock(left); el.classList.toggle('low', left < 15000);
   }
   setInterval(tickClock, 500);
@@ -558,10 +604,11 @@ button { font-family: inherit; }
     if (S.phase !== 'gameOver') { el.classList.remove('on'); return; }
     var ids = g.order.slice().sort(function (a, b) { return g.players[b].final.pts - g.players[a].final.pts; });
     var max = Math.max.apply(null, Object.keys(g.hist).map(function (k) { return g.hist[k]; }).concat([1]));
-    var h = '<div class="in paper"><div class="kicker">' + (g.why === 'early' ? 'THE GAME WAS CALLED' : 'THE ISLAND IS SETTLED') + '</div><h1>' + med(g.winner) + esc(nameOf(g.winner)) + ' WINS!</h1><div class="two"><div><h4>FINAL SCORES</h4><div class="standings">' +
-      ids.map(function (id, k) { var f = g.players[id].final; return '<div><span class="num">' + (k + 1) + '</span>' + med(id) + '<b>' + esc(nameOf(id)) + (f.vp ? '<small>' + F.plural(f.vp, 'secret point card') + '</small>' : '') + '</b><span class="sc">' + f.pts + '</span></div>'; }).join('') + '</div></div>' +
-      '<div><h4>AWARDS</h4><div class="aws">' + ((g.awards || []).map(function (a) { return '<div class="aw"><small>' + esc(a.title) + '</small><b>' + esc(nameOf(a.id)) + '</b><i>' + esc(a.blurb) + '</i></div>'; }).join('') || '<p>No awards this time.</p>') + '</div>' +
-      '<div class="hist">' + Object.keys(g.hist).map(function (k) { return '<div class="' + (k === '7' ? 'seven' : k === '6' || k === '8' ? 'red' : '') + '"><i style="height:' + Math.round(g.hist[k] / max * 100) + '%"></i>' + k + '</div>'; }).join('') + '</div></div></div>' +
+    var dice = '<div class="hist">' + Object.keys(g.hist).map(function (k) { return '<div class="' + (k === '7' ? 'seven' : k === '6' || k === '8' ? 'red' : '') + '"><i style="height:' + Math.round(g.hist[k] / max * 100) + '%"></i>' + k + '</div>'; }).join('') + '</div>';
+    var h = '<div class="in paper"><div class="kicker">' + (g.why === 'early' ? 'THE GAME WAS CALLED' : 'THE ISLAND IS SETTLED') + '</div><h1>' + med(g.winner) + esc(nameOf(g.winner)) + ' WINS!</h1><div class="two"><div><h4>Final scores</h4><div class="standings">' +
+      ids.map(function (id, k) { var f = g.players[id].final; return '<div><span class="num">' + (k + 1) + '</span>' + med(id) + '<b>' + esc(nameOf(id)) + (f.vp ? '<small>' + F.plural(f.vp, 'secret point card') + '</small>' : '') + '</b><span class="sc">' + f.pts + '</span></div>'; }).join('') + '</div><h4 class="dice4">The dice</h4>' + dice + '</div>' +
+      '<div>' + (F.hasRecap(g) ? '<div class="story"><h4>How the points went</h4><p>' + esc(F.recapText(S)) + '</p>' + F.recapChart(S, 1000, 310, 1.7) + '</div>' : '<h4>Awards</h4>') + '<div class="aws">' + ((g.awards || []).map(function (a) { return '<div class="aw"><small>' + esc(a.title) + '</small><b>' + esc(nameOf(a.id)) + '</b><i>' + esc(a.blurb) + '</i></div>'; }).join('') || '<p>No awards this time.</p>') + '</div>' +
+      '</div></div>' +
       (admin ? '<div class="row"><button class="btn" data-a="again">Play again</button><button class="btn paper" data-a="lobby">Back to the lobby</button></div>' : '') +
       '<div class="foot">' + g.turnCount + ' turns · ' + F.clock(g.elapsed) + (admin ? '' : ' · the captain can start another game from their phone') + '</div></div>';
     F.morph(el, h);
@@ -628,6 +675,7 @@ button { font-family: inherit; }
   addEventListener('mousemove', function () { $('#tools').classList.add('show'); clearTimeout(toolsTimer); toolsTimer = setTimeout(function () { $('#tools').classList.remove('show'); }, 2500); });
   $('#btnSound').onclick = function () { var m = !sfx.isMuted(); sfx.mute(m); this.textContent = 'Sound: ' + (m ? 'off' : 'on'); };
   $('#btnFull').onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
+  $('#btnPause').onclick = function () { if (conn && S) conn.send({ t: 'h', a: S.paused ? 'resume' : 'pause' }); };
   $('#btnTime').onclick = function () { if (conn) conn.send({ t: 'h', a: 'addTime' }); };
   $('#btnSave').onclick = function () { if (conn) conn.send({ t: 'h', a: 'save' }); };
   $('#btnEnd').onclick = function () { if (!conn) return; F.confirm('End the game now?', 'Whoever has the most points right now wins.', 'End the game', true).then(function (ok) { if (ok) conn.send({ t: 'h', a: 'endGame' }); }); };
@@ -644,6 +692,7 @@ button { font-family: inherit; }
   $('#qrBig').onclick = function () { $('#qrBig').classList.remove('on'); };
   addEventListener('keydown', function (e) {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.nodeName)) return;
+    if (e.key === 'Escape') { closeChoose(); $('#qrBig').classList.remove('on'); }
     if (e.key === 'f' || e.key === 'F') $('#btnFull').click();
     if (e.key === 'm' || e.key === 'M') $('#btnSound').click();
   });

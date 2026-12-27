@@ -1,5 +1,18 @@
 # Changes
 
+## 1.6.0 — December 26, 2026
+
+**The look and controls of the newer games**
+- **New TV lobby**: six seats in everyone's colors, the game in four steps, and the settings as tiles. Click one to change it. The small print during the game is bigger.
+- **New phone lobby**: a top bar with the room code, How to play and the menu, the QR code ready to scan, and the same settings tiles. Leaving the game is in the menu.
+- **Admin panel**: menu, Admin controls, then the PIN. Pause, make a move for someone who's stuck, add a minute, give or take a point, hand over the captaincy, rename, kick or block, finish the game.
+- **Pause**, from the captain's phone, an admin's or the TV. Clocks, bots and moves all stop. A paused game stays paused through a server restart.
+- **How the points went**: when the game ends, a chart of everyone's points turn by turn, secret cards included, and when the winner got in front for good.
+- When the game ends, the phone shows the result first, with the finished island under it.
+- With the turn clock on, "YOUR TURN" is no longer cut short at the top of the phone.
+- Fixed: a phone that was kicked could rejoin with its old key.
+- The admin panel needs `ADMIN_PIN` set on the server. Without it the panel stays locked and the game plays as before.
+
 ## 1.5.0 — December 26, 2026
 
 **A walkthrough for first-time hosts**
