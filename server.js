@@ -1379,7 +1379,7 @@ function publicState(room) {
   const s = {
     code: room.code, phase: g ? g.phase : 'lobby', paused: !!room.paused,
     players: (g ? g.order.filter(id => room.players.has(id)) : seats(room)).map(pl).filter(Boolean),
-    captain: captainId(room), settings: room.settings, tv: room.displays.size > 0,
+    captain: captainId(room), settings: room.settings, tv: Ended.screens(room.displays) > 0,
     minPlayers: MIN_PLAYERS, maxPlayers: MAX_PLAYERS, choices: { target: TARGET_CHOICES, board: BOARD_CHOICES, trading: TRADE_CHOICES, dice: DICE_CHOICES, turn: TURN_CHOICES },
     fx: room.fx.filter(e => !e.only), game: null
   };
